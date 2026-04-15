@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Font Duel — How sharp is your type eye?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="font-duel.css">
+</head>
+<body>
+
+<div class="toggles-container">
+  <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="true" aria-label="Mute sound">
+    <span aria-hidden="true">Sound ON</span>
+  </button>
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Use light theme">
+    <span aria-hidden="true">Light</span>
+  </button>
+</div>
+
+<div class="shell">
+
+  <!-- START -->
+  <div id="start" class="screen active">
+    <div class="wordmark"><span>Font</span> Duel</div>
+    <h1 class="hero-title">How sharp is<br>your <em>type eye?</em></h1>
+    <p class="hero-sub">Identify typefaces from short word samples.<br>Faster answers = more points.</p>
+
+    <div class="stat-row">
+      <div class="stat-box"><div class="val">10</div><div class="lbl">Rounds</div></div>
+      <div class="stat-box"><div class="val">100</div><div class="lbl">Per correct</div></div>
+      <div class="stat-box"><div class="val">+50</div><div class="lbl">Speed bonus</div></div>
+    </div>
+
+    <div class="section-label">DIFFICULTY</div>
+    <div class="diff-row">
+      <button type="button" class="diff-btn active" data-diff="easy">Easy<br><span class="diff-btn-sub">8 s · 4 choices</span></button>
+      <button type="button" class="diff-btn" data-diff="medium">Medium<br><span class="diff-btn-sub">6 s · 4 choices</span></button>
+      <button type="button" class="diff-btn" data-diff="hard">Hard<br><span class="diff-btn-sub">4 s · 6 choices</span></button>
+    </div>
+
+    <button type="button" class="btn-ghost" id="btn-custom-game" style="margin-top: 0; margin-bottom: 20px;">Custom game</button>
+
+    <button type="button" class="btn-primary" id="btn-start">Start duel</button>
+
+    <div class="footer-links" style="margin-top: 1.5rem; text-align: center; font-size: 11px; font-family: var(--mono); color: var(--muted);">
+      <a href="#" onclick="show('about'); return false;" style="color: inherit;">About & Scoring</a> ·
+      <a href="#" onclick="show('privacy'); return false;" style="color: inherit;">Privacy</a> ·
+      <a href="#" onclick="show('terms'); return false;" style="color: inherit;">Terms</a>
+    </div>
+  </div>
+
+  <!-- GAME -->
+  <div id="game" class="screen">
+    <div class="hud">
+      <div class="hud-stat">Score <strong id="hud-score">0</strong></div>
+      <div class="hud-stat">Streak <strong id="hud-streak">0</strong></div>
+    </div>
+    <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+    <div class="specimen-wrap">
+      <div class="round-badge" id="round-badge">1 / 10</div>
+      <div class="specimen-word" id="specimen-word"></div>
+      <div class="specimen-meta" id="specimen-meta"></div>
+    </div>
+    <div class="choices" id="choices"></div>
+    <div class="feedback-line" id="feedback"></div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results" class="screen">
+    <div class="wordmark"><span>Font</span> Duel — Results</div>
+    <div class="results-header">
+      <div class="final-score-big" id="final-score">0</div>
+      <div class="final-denom" id="final-correct">— / 10</div>
+      <div class="final-rank" id="final-rank"></div>
+    </div>
+
+    <div class="breakdown" id="breakdown"></div>
+
+    <div class="share-section">
+      <div class="share-label">SHARE YOUR SCORE</div>
+      <div class="share-card" id="share-card">
+        <div class="sc-top">
+          <div>
+            <div class="sc-game-name">Font Duel</div>
+            <div class="sc-diff-sub" id="sc-diff-label">Easy mode</div>
+          </div>
+          <div class="sc-score-wrap">
+            <div class="sc-score" id="sc-score-val">0</div>
+            <div class="sc-score-label">points</div>
+          </div>
+        </div>
+        <div class="sc-dots" id="sc-dots"></div>
+        <div class="sc-tagline" id="sc-tagline"></div>
+      </div>
+
+      <button type="button" class="btn-copy" id="copy-btn">Copy score card</button>
+    </div>
+
+    <div class="results-actions">
+      <button type="button" class="btn-ghost" id="btn-play-again">Play again</button>
+      <button type="button" class="btn-ghost" id="btn-change-diff">Change difficulty</button>
+    </div>
+  </div>
+
+  <!-- CUSTOM GAME -->
+  <div id="custom" class="screen">
+    <div class="wordmark"><span>Font</span> Duel — Custom</div>
+    <div class="custom-form">
+      <div class="section-label">CATEGORIES</div>
+      <div class="chk-group" id="chk-group-cat" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 2rem;">
+        <label><input type="checkbox" value="sans-serif" checked> Sans Serif</label>
+        <label><input type="checkbox" value="serif" checked> Serif / Slab / Old-style / Didone</label>
+        <label><input type="checkbox" value="display" checked> Display</label>
+        <label><input type="checkbox" value="handwriting" checked> Handwriting / Script</label>
+        <label><input type="checkbox" value="monospace" checked> Monospace</label>
+      </div>
+
+      <div class="section-label">ROUNDS: <span id="custom-rounds-val" style="color: var(--text);">10</span></div>
+      <div class="slider-group" style="margin-bottom: 2rem;">
+        <input type="range" id="custom-rounds" min="5" max="50" step="1" value="10" style="width: 100%;">
+      </div>
+      
+      <button type="button" class="btn-primary" id="btn-start-custom">Start Custom Duel</button>
+      <button type="button" class="btn-ghost" id="btn-back-custom" onclick="show('start')">Back to Home</button>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about" class="screen text-screen">
+    <div class="wordmark"><span>Font</span> Duel</div>
+    <h2 style="font-family: var(--display); color: var(--accent); margin-bottom: 10px;">About & Scoring</h2>
+    <p style="margin-bottom: 15px; line-height: 1.5; color: var(--muted);">Identify typefaces swiftly from brief word specimens. Each correct guess adds base points, and you can earn bonus points for speed and streaks.</p>
+    <ul style="margin-bottom: 25px; padding-left: 20px; line-height: 1.6; color: var(--text);">
+      <li><strong>Base points:</strong> +100 per correct answer.</li>
+      <li><strong>Speed bonus:</strong> Up to +50 points based on how quickly you answer.</li>
+      <li><strong>Streak bonus:</strong> Repeated correct answers increase your streak multiplier, boosting your score.</li>
+    </ul>
+    <h2 style="font-family: var(--display); color: var(--accent); margin-bottom: 10px;">Fonts & Sources</h2>
+    <p style="margin-bottom: 25px; line-height: 1.5; color: var(--muted);">The typefaces used in this game are sourced securely via <a href="https://fonts.google.com" target="_blank" style="color: var(--text);">Google Fonts</a>, representing a diverse range of typographical classifications.</p>
+    <button type="button" class="btn-ghost" onclick="show('start')">Back to Home</button>
+  </div>
+
+  <!-- PRIVACY -->
+  <div id="privacy" class="screen text-screen">
+    <div class="wordmark"><span>Font</span> Duel</div>
+    <h2 style="font-family: var(--display); color: var(--accent); margin-bottom: 10px;">Privacy Policy</h2>
+    <p style="margin-bottom: 25px; line-height: 1.5; color: var(--text);">We do not collect any personal data. Themes, sound preferences, custom game settings, and session progress are stored entirely locally in your browser leveraging local storage mechanisms.</p>
+    <button type="button" class="btn-ghost" onclick="show('start')">Back to Home</button>
+  </div>
+
+  <!-- TERMS -->
+  <div id="terms" class="screen text-screen">
+    <div class="wordmark"><span>Font</span> Duel</div>
+    <h2 style="font-family: var(--display); color: var(--accent); margin-bottom: 10px;">Terms of Service</h2>
+    <p style="margin-bottom: 25px; line-height: 1.5; color: var(--text);">Font Duel is a project created for educational and typographical entertainment purposes. It is provided "as is" without warranty of any kind. Fonts belong to their respective creators under open-source licenses as defined by Google Fonts.</p>
+    <button type="button" class="btn-ghost" onclick="show('start')">Back to Home</button>
+  </div>
+
+</div>
+
+<canvas id="shareCanvas"></canvas>
+
+<script src="font-duel.js"></script>
+</body>
+</html>
