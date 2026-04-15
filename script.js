@@ -271,6 +271,42 @@ function sfxGameEnd() {
   } catch (_) {}
 }
 
+function sfxToggleTheme() {
+  if (isMuted) return;
+  try {
+    sfxEnsure();
+    const t0 = sfxCtx.currentTime;
+    const osc = sfxCtx.createOscillator();
+    const g = sfxCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(400, t0);
+    osc.frequency.exponentialRampToValueAtTime(300, t0 + 0.05);
+    osc.connect(g);
+    g.connect(sfxMaster);
+    sfxEnv(g, 0.2, 0.005, 0.01, 0.05, t0);
+    osc.start(t0);
+    osc.stop(t0 + 0.1);
+  } catch (_) {}
+}
+
+function sfxSoundOn() {
+  if (isMuted) return;
+  try {
+    sfxEnsure();
+    const t0 = sfxCtx.currentTime;
+    const osc = sfxCtx.createOscillator();
+    const g = sfxCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(800, t0);
+    osc.frequency.exponentialRampToValueAtTime(1200, t0 + 0.1);
+    osc.connect(g);
+    g.connect(sfxMaster);
+    sfxEnv(g, 0.2, 0.02, 0.05, 0.1, t0);
+    osc.start(t0);
+    osc.stop(t0 + 0.2);
+  } catch (_) {}
+}
+
 function animateNumber(element, start, end, duration) {
   const range = end - start;
   const startTime = performance.now();
@@ -557,13 +593,16 @@ document.addEventListener('DOMContentLoaded', () => {
   initMute();
 
   document.getElementById('theme-toggle')?.addEventListener('click', () => {
-    void sfxResume();
+    void sfxResume().then(() => sfxToggleTheme());
     toggleTheme();
   });
   
   document.getElementById('sound-toggle')?.addEventListener('click', () => {
     void sfxResume();
     toggleMute();
+    if (!isMuted) {
+      sfxSoundOn();
+    }
   });
 
   document.querySelectorAll('.diff-btn').forEach(btn => {
